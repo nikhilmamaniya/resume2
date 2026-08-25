@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Mamaniya — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1B2D;
+    --navy-2:#16263D;
+    --navy-3:#1E3252;
+    --ivory:#F3F0E5;
+    --ivory-2:#EAE5D5;
+    --ink:#16202E;
+    --brass:#B4903A;
+    --brass-light:#D4B368;
+    --teal:#2F5D5A;
+    --teal-light:#4C8783;
+    --rule:rgba(16,27,45,0.14);
+    --rule-light:rgba(243,240,229,0.18);
+    --shadow:0 20px 50px -20px rgba(15,27,45,0.35);
+    --serif:'Fraunces', serif;
+    --sans:'Public Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--brass); color:var(--navy);}
+
+  a{color:inherit;}
+  .container{max-width:1140px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .container{padding:0 20px;} }
+
+  /* ---------- progress bar ---------- */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--brass),var(--teal-light)); z-index:9999; transition:width .1s linear;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(243,240,229,0.94); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+    transition:transform .4s ease;
+  }
+  header.hide{ transform:translateY(-100%); }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1140px; margin:0 auto; }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--ink); letter-spacing:.02em; display:flex; align-items:center; gap:10px;}
+  .brand .mark{
+    width:30px; height:30px; border-radius:50%; border:1.5px solid var(--brass);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono);
+    font-size:11px; color:var(--brass); flex-shrink:0;
+  }
+  .navlinks{ display:flex; gap:28px; list-style:none; }
+  .navlinks a{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.09em; text-transform:uppercase;
+    color:rgba(22,32,46,0.55); text-decoration:none; position:relative; padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0%; height:1px; background:var(--brass);
+    transition:width .3s ease;
+  }
+  .navlinks a:hover, .navlinks a.active{ color:var(--ink); }
+  .navlinks a.active::after, .navlinks a:hover::after{ width:100%; }
+  .navcta{
+    font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--ivory); background:var(--navy); padding:9px 16px; border-radius:2px; text-decoration:none;
+    border:1px solid var(--navy); transition:all .25s ease;
+  }
+  .navcta:hover{ background:transparent; color:var(--navy); }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .burger span{ width:22px; height:1.5px; background:var(--ink); display:block; }
+  @media (max-width:880px){
+    .navlinks{ display:none; }
+    .navcta{ display:none; }
+    .burger{ display:flex; }
+  }
+  .mobile-menu{
+    display:none; position:fixed; inset:0; background:var(--ivory); z-index:1100;
+    flex-direction:column; padding:90px 32px 40px; gap:2px;
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{
+    font-family:var(--serif); font-size:26px; color:var(--ink); text-decoration:none;
+    padding:14px 0; border-bottom:1px solid var(--rule);
+  }
+  .mobile-menu .close{ position:absolute; top:28px; right:28px; background:none; border:none; color:var(--ink); font-size:28px; cursor:pointer; }
+
+  /* ---------- hero ---------- */
+  #home{
+    position:relative; background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(180,144,58,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(47,93,90,0.10), transparent 55%),
+      var(--ivory);
+    color:var(--ink); padding:168px 0 90px; overflow:hidden; border-bottom:1px solid var(--rule);
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.35fr .9fr; gap:64px; align-items:end; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:22px; opacity:0; animation:riseIn .7s ease forwards .1s;
+  }
+  .eyebrow::before{ content:'—— '; }
+  h1.name{
+    font-family:var(--serif); font-weight:600; font-size:clamp(46px,7vw,84px); line-height:.98;
+    letter-spacing:-.01em; margin-bottom:22px; opacity:0; animation:riseIn .8s ease forwards .22s;
+  }
+  h1.name em{ font-style:italic; font-weight:400; color:var(--brass); }
+  .credential-strip{
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; opacity:0; animation:riseIn .7s ease forwards .38s;
+  }
+  .credential-strip span{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.03em; color:var(--ink);
+    border:1px solid var(--rule); background:#fff; padding:6px 12px; border-radius:20px; white-space:nowrap;
+  }
+  .hero-lede{
+    font-size:17px; color:#4b5768; max-width:52ch; margin-bottom:34px;
+    opacity:0; animation:riseIn .7s ease forwards .5s;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:riseIn .7s ease forwards .62s; }
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    padding:14px 22px; text-decoration:none; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    transition:all .25s ease; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--navy); color:var(--ivory); border-color:var(--navy); }
+  .btn-primary:hover{ background:transparent; color:var(--navy); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--rule); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* hero right: seal card */
+  .seal-card{
+    background:#fff; border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow);
+    padding:30px; opacity:0; animation:riseIn .8s ease forwards .5s; position:relative;
+  }
+  .seal-card .stamp{
+    position:absolute; top:-18px; right:24px; width:64px; height:64px; border-radius:50%;
+    border:2px solid var(--brass); display:flex; align-items:center; justify-content:center;
+    background:var(--ivory); transform:rotate(-8deg); box-shadow:0 8px 20px rgba(15,27,45,.14);
+  }
+  .seal-card .stamp span{ font-family:var(--serif); font-style:italic; font-size:11px; color:var(--brass); text-align:center; line-height:1.15; }
+  .seal-title{ font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); margin-bottom:18px; }
+  .seal-row{ display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:1px dashed var(--rule); }
+  .seal-row:last-child{ border-bottom:none; }
+  .seal-row .k{ font-family:var(--sans); font-size:13px; color:#6b7688; }
+  .seal-row .v{ font-family:var(--serif); font-size:22px; color:var(--ink); font-weight:600; }
+  .seal-row .v .count{ display:inline-block; }
+
+  /* ---------- section shell ---------- */
+  section{ padding:100px 0; position:relative; }
+  .sec-head{ margin-bottom:52px; max-width:640px; }
+  .sec-eyebrow{ font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .sec-eyebrow::before{ content:''; width:26px; height:1px; background:var(--teal); }
+  .sec-title{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,4vw,44px); letter-spacing:-.01em; }
+  .sec-sub{ margin-top:14px; color:#4b5768; font-size:15.5px; max-width:56ch; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about / objective ---------- */
+  #about{ background:var(--ivory); }
+  .about-wrap{ display:grid; grid-template-columns:.9fr 1.4fr; gap:56px; align-items:start; }
+  @media (max-width:800px){ .about-wrap{ grid-template-columns:1fr; } }
+  .quote-mark{ font-family:var(--serif); font-size:96px; color:var(--brass); line-height:.6; opacity:.55; }
+  blockquote{ font-family:var(--serif); font-size:clamp(21px,2.4vw,27px); font-weight:500; line-height:1.5; color:var(--navy); font-style:italic; }
+  .about-meta{ margin-top:26px; display:flex; flex-direction:column; gap:14px; }
+  .about-meta .row{ display:flex; gap:12px; font-size:14px; color:#4b5768; }
+  .about-meta .row b{ color:var(--ink); font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; min-width:96px; }
+
+  /* ---------- experience timeline ---------- */
+  #experience{ background:var(--ivory-2); color:var(--ink); }
+  .timeline{ position:relative; margin-top:10px; }
+  .timeline::before{ content:''; position:absolute; left:15px; top:8px; bottom:8px; width:1px; background:var(--rule); }
+  .tl-item{ position:relative; padding-left:56px; margin-bottom:8px; }
+  .tl-dot{ position:absolute; left:6px; top:26px; width:19px; height:19px; border-radius:50%; background:var(--ivory-2); border:2px solid var(--brass); }
+  .tl-card{ background:#fff; border:1px solid var(--rule); border-radius:4px; padding:26px 28px; cursor:pointer; transition:border-color .25s ease, box-shadow .25s ease; }
+  .tl-card:hover{ border-color:var(--brass); box-shadow:var(--shadow); }
+  .tl-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .tl-role{ font-family:var(--serif); font-size:22px; font-weight:600; }
+  .tl-org{ color:var(--teal); font-size:14px; margin-top:4px; }
+  .tl-dates{ font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:#6b7688; white-space:nowrap; border:1px solid var(--rule); padding:6px 12px; border-radius:20px; }
+  .tl-toggle{ font-family:var(--mono); font-size:11px; color:var(--brass); margin-top:14px; display:flex; align-items:center; gap:6px; }
+  .tl-toggle svg{ transition:transform .3s ease; }
+  .tl-card.open .tl-toggle svg{ transform:rotate(180deg); }
+  .tl-body{ max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .tl-card.open .tl-body{ max-height:600px; }
+  .tl-body ul{ list-style:none; margin-top:16px; padding-top:16px; border-top:1px dashed var(--rule); }
+  .tl-body li{ position:relative; padding-left:18px; margin-bottom:10px; font-size:14.5px; color:#4b5768; line-height:1.55; }
+  .tl-body li::before{ content:'—'; position:absolute; left:0; color:var(--teal); }
+
+  /* ---------- visiting faculty ---------- */
+  #faculty{ background:var(--ivory-2); }
+  .filter-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:34px; }
+  .chip{
+    font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+    padding:9px 15px; border-radius:20px; border:1px solid var(--rule); background:transparent; cursor:pointer;
+    color:#4b5768; transition:all .2s ease;
+  }
+  .chip.active, .chip:hover{ background:var(--navy); color:var(--ivory); border-color:var(--navy); }
+  .fac-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:760px){ .fac-grid{ grid-template-columns:1fr; } }
+  .fac-card{
+    background:#fff; border:1px solid var(--rule); border-radius:4px; padding:22px 24px;
+    transition:transform .3s ease, box-shadow .3s ease; position:relative; overflow:hidden;
+  }
+  .fac-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .fac-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--teal); }
+  .fac-inst{ font-family:var(--serif); font-weight:600; font-size:16.5px; margin-bottom:6px; padding-right:8px;}
+  .fac-subj{ font-size:13.5px; color:#4b5768; margin-bottom:12px; }
+  .fac-dates{ font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:.04em; }
+  .fac-card.hidden{ display:none; }
+
+  /* ---------- research papers ---------- */
+  #research{ background:var(--ivory); }
+  .paper-list{ display:flex; flex-direction:column; gap:2px; }
+  .paper{
+    display:grid; grid-template-columns:64px 1fr auto; gap:22px; align-items:start;
+    padding:26px 0; border-top:1px solid var(--rule);
+  }
+  .paper:last-child{ border-bottom:1px solid var(--rule); }
+  .paper-num{ font-family:var(--mono); font-size:13px; color:var(--brass); padding-top:3px; }
+  .paper-title{ font-family:var(--serif); font-weight:600; font-size:19px; margin-bottom:8px; }
+  .paper-meta{ font-size:13.5px; color:#4b5768; line-height:1.65; }
+  .paper-meta b{ color:var(--ink); }
+  .paper-tags{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .paper-tags span{ font-family:var(--mono); font-size:10.5px; background:rgba(47,93,90,0.1); color:var(--teal); padding:4px 10px; border-radius:20px; }
+  .paper-year{ font-family:var(--mono); font-size:26px; font-weight:500; color:var(--navy); text-align:right; }
+  @media (max-width:640px){ .paper{ grid-template-columns:40px 1fr; } .paper-year{ display:none; } }
+
+  /* ---------- education ledger (signature element) ---------- */
+  #education{ background:var(--ivory); color:var(--ink); }
+  .ledger{
+    background:#fff; border-radius:6px; box-shadow:var(--shadow); overflow:hidden;
+    border:1px solid var(--rule);
+  }
+  .ledger-head{
+    display:grid; grid-template-columns:110px 1fr 1fr; gap:14px; padding:16px 26px;
+    background:var(--ivory-2); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#6b7688;
+  }
+  .ledger-row{
+    display:grid; grid-template-columns:110px 1fr 1fr; gap:14px; align-items:center;
+    padding:18px 26px; border-top:1px dashed var(--rule); color:var(--ink); position:relative;
+  }
+  .ledger-row:hover{ background:rgba(180,144,58,0.06); }
+  .stamp-badge{
+    font-family:var(--mono); font-size:11px; font-weight:600; color:#8a2e2e; border:1.5px solid #8a2e2e;
+    border-radius:3px; padding:5px 8px; display:inline-block; transform:rotate(-4deg); letter-spacing:.02em;
+    width:fit-content; opacity:.85;
+  }
+  .ledger-degree{ font-family:var(--serif); font-weight:600; font-size:15.5px; line-height:1.3; }
+  .ledger-inst{ font-size:13px; color:#4b5768; }
+  @media (max-width:760px){
+    .ledger-head{ display:none; }
+    .ledger-row{ grid-template-columns:1fr; gap:8px; }
+  }
+
+  /* ---------- profile + skills ---------- */
+  #profile{ background:var(--ivory-2); }
+  .profile-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  @media (max-width:800px){ .profile-wrap{ grid-template-columns:1fr; } }
+  .card-white{ background:#fff; border:1px solid var(--rule); border-radius:4px; padding:30px; }
+  .kv{ display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--rule); font-size:14px; gap:16px; }
+  .kv:last-child{ border-bottom:none; }
+  .kv .k{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8a93a3; white-space:nowrap; }
+  .kv .v{ text-align:right; word-break:break-word; }
+  .kv .v a{ color:var(--teal); text-decoration:none; border-bottom:1px solid rgba(47,93,90,0.3); }
+  .pill-group{ margin-bottom:26px; }
+  .pill-group h4{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#8a93a3; margin-bottom:14px; }
+  .pills{ display:flex; flex-wrap:wrap; gap:9px; }
+  .pill{ background:var(--navy); color:var(--ivory); font-size:12.5px; padding:8px 15px; border-radius:20px; }
+  .pill.alt{ background:transparent; border:1px solid var(--teal); color:var(--teal); }
+
+  /* ---------- references ---------- */
+  #references{ background:var(--ivory); }
+  .ref-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:820px){ .ref-grid{ grid-template-columns:1fr; } }
+  .ref-card{ border:1px solid var(--rule); border-radius:4px; padding:28px 24px; text-align:left; position:relative; background:#fff; }
+  .ref-quote{ font-family:var(--serif); font-size:34px; color:var(--brass); line-height:1; opacity:.6; margin-bottom:10px; }
+  .ref-name{ font-family:var(--serif); font-weight:600; font-size:17px; }
+  .ref-role{ font-size:13px; color:#4b5768; margin-top:6px; }
+
+  /* ---------- footer / contact ---------- */
+  footer{ background:var(--ivory-2); color:var(--ink); padding:90px 0 40px; border-top:1px solid var(--rule); }
+  .footer-wrap{ display:grid; grid-template-columns:1.2fr .8fr; gap:60px; align-items:end; }
+  @media (max-width:760px){ .footer-wrap{ grid-template-columns:1fr; } }
+  .footer-title{ font-family:var(--serif); font-size:clamp(32px,5vw,52px); font-weight:600; margin-bottom:20px; }
+  .contact-list{ display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{ text-decoration:none; color:var(--ink); font-size:15px; display:flex; align-items:center; gap:10px; }
+  .contact-list a:hover{ color:var(--brass); }
+  .sign{ font-family:var(--serif); font-style:italic; font-size:30px; color:var(--brass); margin-top:32px; }
+  .copy-btn{ margin-top:10px; }
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:var(--navy); color:var(--ivory); font-family:var(--mono); font-size:12.5px; letter-spacing:.03em;
+    padding:12px 20px; border-radius:3px; z-index:2000; transition:all .35s ease; pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .fine{ margin-top:60px; padding-top:24px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--mono); font-size:11px; color:#8a93a3; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  @media print{
+    header,#progress,.hero-actions,.filter-row,.mobile-menu{ display:none !important; }
+    section{ padding:24px 0; }
+    body{ background:#fff; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header id="siteHeader">
+  <nav>
+    <div class="brand"><span class="mark">NM</span> Nikhil Mamaniya</div>
+    <ul class="navlinks">
+      <li><a href="#about" class="nl">Profile</a></li>
+      <li><a href="#experience" class="nl">Experience</a></li>
+      <li><a href="#faculty" class="nl">Faculty</a></li>
+      <li><a href="#research" class="nl">Research</a></li>
+      <li><a href="#education" class="nl">Education</a></li>
+      <li><a href="#references" class="nl">References</a></li>
+    </ul>
+    <a href="#contact" class="navcta">Contact</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="closeMenu" aria-label="Close menu">&times;</button>
+  <a href="#about">Profile</a>
+  <a href="#experience">Experience</a>
+  <a href="#faculty">Visiting Faculty</a>
+  <a href="#research">Research</a>
+  <a href="#education">Education</a>
+  <a href="#references">References</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Curriculum Vitae · Mumbai, India</div>
+      <h1 class="name">Nikhil<br><em>Mamaniya</em></h1>
+      <div class="credential-strip">
+        <span>M.Sc. I.T.</span><span>LL.B.</span><span>M.H.R.D.M.</span><span>M.L.I.Sc.</span><span>B.Ed.</span>
+        <span>UGC&#8209;NET (CSA)</span><span>UGC&#8209;NET (LIS)</span><span>MH&#8209;SET (LIS)</span><span>CTET</span>
+      </div>
+      <p class="hero-lede">College Librarian and Assistant Professor with a rare cross-disciplinary command of Information Technology, Law, and Management — building library systems and classrooms that serve students, faculty, and institutions alike.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#experience" class="btn btn-ghost">View experience</a>
+      </div>
+    </div>
+    <div class="seal-card">
+      <div class="stamp"><span>SIWS<br>College</span></div>
+      <div class="seal-title">On record, at a glance</div>
+      <div class="seal-row"><span class="k">Years in academia</span><span class="v"><span class="count" data-target="14">0</span>+</span></div>
+      <div class="seal-row"><span class="k">Degrees &amp; certifications</span><span class="v"><span class="count" data-target="9">0</span></span></div>
+      <div class="seal-row"><span class="k">Institutions served</span><span class="v"><span class="count" data-target="7">0</span></span></div>
+      <div class="seal-row"><span class="k">Published papers</span><span class="v"><span class="count" data-target="2">0</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-wrap">
+    <div>
+      <div class="sec-eyebrow">Objective</div>
+      <h2 class="sec-title">A librarian's discipline, a teacher's patience.</h2>
+    </div>
+    <div class="reveal">
+      <div class="quote-mark">&ldquo;</div>
+      <blockquote>Currently working as a College Librarian with holistic knowledge of subjects in Information Technology, Law, and Management. Along with being a skilled and diligent teacher, colleague, and employee, my key qualities include trustworthiness, ethics, obedience, and responsible citizenship.</blockquote>
+      <div class="about-meta">
+        <div class="row"><b>Based in</b> Mumbai, Maharashtra, India</div>
+        <div class="row"><b>Current role</b> College Librarian, S.I.W.S. College, Wadala — since Jan 2022</div>
+        <div class="row"><b>Focus areas</b> Library &amp; Information Science · Computer Science &amp; IT · Law · HR &amp; Management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Work Experience</div>
+      <h2 class="sec-title">Two roles, one institution, one decade.</h2>
+      <p class="sec-sub">Click a role to expand the full scope of responsibility. Ordered by most recent first.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card" data-open="true">
+          <div class="tl-top">
+            <div>
+              <div class="tl-role">College Librarian</div>
+              <div class="tl-org">S.I.W.S. College, Wadala</div>
+            </div>
+            <div class="tl-dates">Jan 2022 — Present</div>
+          </div>
+          <div class="tl-toggle">Full responsibilities <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div class="tl-body">
+            <ul>
+              <li>Respond to requests and help students, faculty, and staff find and recommend source materials.</li>
+              <li>Collect and catalog library resources; maintain accurate library records.</li>
+              <li>Perform regular audits of information and inventory on file.</li>
+              <li>Educate readers on policies and how to use library resources; develop educational programs.</li>
+              <li>Oversee library staff and order books, journals, and other resources.</li>
+              <li>Catalog and track library materials; advise academics on materials for their courses.</li>
+              <li>Ensure all users can reliably access library resources.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <div class="tl-role">Assistant Professor</div>
+              <div class="tl-org">S.I.W.S. College, Wadala</div>
+            </div>
+            <div class="tl-dates">Dec 2012 — Dec 2022</div>
+          </div>
+          <div class="tl-toggle">Full responsibilities <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div class="tl-body">
+            <ul>
+              <li>Taught Computer and Mathematics subjects across B.Sc.I.T., B.Sc.C.S., M.Sc.I.T., B.M.S., B.B.I., and B.Com. departments.</li>
+              <li>Convenor of the Career Guidance and Placement Cell.</li>
+              <li>Member of the Students' Council, Gujarati Sahitya Mandal, Unfair Means Committee, Admission Committee, Technical Committee, and Exam Committee.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITING FACULTY -->
+<section id="faculty">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Visiting Faculty</div>
+      <h2 class="sec-title">Teaching across seven institutions.</h2>
+      <p class="sec-sub">Filter by broad discipline to see where each engagement sits.</p>
+    </div>
+    <div class="filter-row reveal">
+      <button class="chip active" data-filter="all">All institutions</button>
+      <button class="chip" data-filter="it">Information Technology</button>
+      <button class="chip" data-filter="com">Commerce &amp; Management</button>
+      <button class="chip" data-filter="current">Currently active</button>
+    </div>
+    <div class="fac-grid" id="facGrid">
+      <div class="fac-card reveal" data-cat="it com">
+        <div class="fac-inst">S.I.E.S. College of Commerce &amp; Economics, Sion (East)</div>
+        <div class="fac-subj">IT Subject, B.A.F. Department</div>
+        <div class="fac-dates">Jun 2012 — Apr 2013</div>
+      </div>
+      <div class="fac-card reveal" data-cat="it">
+        <div class="fac-inst">S.I.E.S. College of Commerce &amp; Economics, Sion (East)</div>
+        <div class="fac-subj">M.Sc.I.T. Part II</div>
+        <div class="fac-dates">Jun 2013 — Oct 2014</div>
+      </div>
+      <div class="fac-card reveal" data-cat="com">
+        <div class="fac-inst">G. N. Khalsa College of Arts, Commerce &amp; Science, Matunga</div>
+        <div class="fac-subj">M.Com. (E-Commerce)</div>
+        <div class="fac-dates">Jun 2014 — Apr 2017</div>
+      </div>
+      <div class="fac-card reveal" data-cat="it">
+        <div class="fac-inst">Institute of Chemical Technology (Deemed University), Matunga</div>
+        <div class="fac-subj">S.Y.B.Tech. (Computer Application)</div>
+        <div class="fac-dates">Jun 2016 — 2022</div>
+      </div>
+      <div class="fac-card reveal" data-cat="it com">
+        <div class="fac-inst">Chembur Karnataka Night College, Chembur</div>
+        <div class="fac-subj">B.Sc.I.T., B.M.S. &amp; B.A.F. Departments</div>
+        <div class="fac-dates">Dec 2019 — 2022</div>
+      </div>
+      <div class="fac-card reveal" data-cat="it current">
+        <div class="fac-inst">S.I.W.S. College (Autonomous), Wadala</div>
+        <div class="fac-subj">B.Sc.I.T. Department</div>
+        <div class="fac-dates">Jan 2022 — Present</div>
+      </div>
+      <div class="fac-card reveal" data-cat="com current">
+        <div class="fac-inst">R.A. Poddar College (Autonomous), Matunga</div>
+        <div class="fac-subj">M.Com. Part I &amp; II</div>
+        <div class="fac-dates">Jun 2023 — Present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Research Papers</div>
+      <h2 class="sec-title">Published work.</h2>
+    </div>
+    <div class="paper-list">
+      <div class="paper reveal">
+        <div class="paper-num">01</div>
+        <div>
+          <div class="paper-title">The Impact of National Education Policy 2020 on Academic Libraries: A Descriptive Analysis</div>
+          <div class="paper-meta">Mamaniya, Nikhil. <b>Journal of Advanced Multidisciplinary Research Studies and Development (JAMRSD)</b>, Vol. 02, Issue 02. ISSN 2583-6404.</div>
+          <div class="paper-tags"><span>Impact Factor 7.02</span><span>Library Science</span><span>Sole Author</span></div>
+        </div>
+        <div class="paper-year">2023</div>
+      </div>
+      <div class="paper reveal">
+        <div class="paper-num">02</div>
+        <div>
+          <div class="paper-title">Study on Transition in HRM Operations for GenZ</div>
+          <div class="paper-meta">Bhatia, Channpreet Kaur; Mamaniya, Nikhil. <b>SIMSR Global Marketing Conference</b>, Vol. 14, p. 152.</div>
+          <div class="paper-tags"><span>Human Resources</span><span>Co-Authored</span></div>
+        </div>
+        <div class="paper-year">2019</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION LEDGER -->
+<section id="education">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Educational Milestones</div>
+      <h2 class="sec-title">Stamped, catalogued, on file.</h2>
+      <p class="sec-sub">Ten qualifications logged like due-date slips — the way only a librarian would keep a record of his own credentials.</p>
+    </div>
+    <div class="ledger reveal">
+      <div class="ledger-head"><span>Stamped</span><span>Qualification</span><span>Institute</span></div>
+      <div class="ledger-row"><span class="stamp-badge">JAN 2024</span><span class="ledger-degree">CTET (Mathematics &amp; Science)</span><span class="ledger-inst">CBSE&#8209;CTET</span></div>
+      <div class="ledger-row"><span class="stamp-badge">OCT 2023</span><span class="ledger-degree">B.Ed. in Mathematics &amp; Science</span><span class="ledger-inst">Gyanodaya B.Ed. College, Thane (Univ. of Mumbai)</span></div>
+      <div class="ledger-row"><span class="stamp-badge">MAR 2023</span><span class="ledger-degree">UGC-NET — Library &amp; Information Science</span><span class="ledger-inst">UGC-NET, conducted by NTA</span></div>
+      <div class="ledger-row"><span class="stamp-badge">MAR 2023</span><span class="ledger-degree">MH-SET — Library &amp; Information Science</span><span class="ledger-inst">Savitribai Phule Pune University</span></div>
+      <div class="ledger-row"><span class="stamp-badge">DEC 2021</span><span class="ledger-degree">UGC-NET — Computer Science &amp; Application</span><span class="ledger-inst">UGC-NET, conducted by NTA</span></div>
+      <div class="ledger-row"><span class="stamp-badge">MAY 2021</span><span class="ledger-degree">M.L.I.Sc. — Master in Library &amp; Information Science</span><span class="ledger-inst">Dept. of LIS, University of Mumbai</span></div>
+      <div class="ledger-row"><span class="stamp-badge">APR 2019</span><span class="ledger-degree">M.H.R.D.M. — Master in HR Development Management</span><span class="ledger-inst">Guru Nanak Institute of Management Studies, Matunga</span></div>
+      <div class="ledger-row"><span class="stamp-badge">APR 2015</span><span class="ledger-degree">LL.B. — Bachelor of Law</span><span class="ledger-inst">VES College of Law, Chembur</span></div>
+      <div class="ledger-row"><span class="stamp-badge">APR 2012</span><span class="ledger-degree">M.Sc.I.T. — Master of Science, Information Technology</span><span class="ledger-inst">S.I.E.S. College of Commerce &amp; Economics, Sion (East)</span></div>
+      <div class="ledger-row"><span class="stamp-badge">APR 2010</span><span class="ledger-degree">B.Sc.I.T. — Bachelor of Science, Information Technology</span><span class="ledger-inst">S.I.W.S. College, Wadala</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="container profile-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">Personal Profile</div>
+      <h2 class="sec-title" style="margin-bottom:26px;">On record.</h2>
+      <div class="card-white">
+        <div class="kv"><span class="k">Full name</span><span class="v">Mamaniya Nikhil Pravin Varsha</span></div>
+        <div class="kv"><span class="k">City</span><span class="v">Mumbai, India</span></div>
+        <div class="kv"><span class="k">Mobile</span><span class="v">+91 98206 21208</span></div>
+        <div class="kv"><span class="k">Email</span><span class="v"><a href="mailto:nikhilmamaniya@gmail.com">nikhilmamaniya@gmail.com</a></span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="sec-eyebrow">Skills &amp; Interests</div>
+      <h2 class="sec-title" style="margin-bottom:26px;">Where the range shows.</h2>
+      <div class="card-white">
+        <div class="pill-group">
+          <h4>Professional skills</h4>
+          <div class="pills">
+            <span class="pill">Teaching</span><span class="pill">Coding</span><span class="pill">Troubleshooting</span><span class="pill">Web Designing</span><span class="pill">Communication</span>
+          </div>
+        </div>
+        <div class="pill-group" style="margin-bottom:0;">
+          <h4>Hobbies</h4>
+          <div class="pills">
+            <span class="pill alt">Reading</span><span class="pill alt">Travelling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">References</div>
+      <h2 class="sec-title">Vouched for.</h2>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card reveal">
+        <div class="ref-quote">&rdquo;</div>
+        <div class="ref-name">Dr. Manali Londhe</div>
+        <div class="ref-role">Principal, SIWS College, Wadala</div>
+      </div>
+      <div class="ref-card reveal">
+        <div class="ref-quote">&rdquo;</div>
+        <div class="ref-name">Dr. Usha Iyer</div>
+        <div class="ref-role">Former Principal, SIWS College, Wadala</div>
+      </div>
+      <div class="ref-card reveal">
+        <div class="ref-quote">&rdquo;</div>
+        <div class="ref-name">Mrs. Sampada Jadhav</div>
+        <div class="ref-role">Assistant Professor, DLISc, University of Mumbai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="container footer-wrap">
+    <div>
+      <div class="sec-eyebrow">Let's talk</div>
+      <div class="footer-title">Open to teaching,<br>library leadership &amp;<br>research collaboration.</div>
+      <button class="btn btn-primary copy-btn" id="copyEmailBtn">Copy email address</button>
+    </div>
+    <div class="contact-list">
+      <a href="mailto:nikhilmamaniya@gmail.com">nikhilmamaniya@gmail.com</a>
+      <a href="tel:+919820621208">+91 98206 21208</a>
+      <div class="sign">Nikhil Mamaniya</div>
+    </div>
+  </div>
+  <div class="container fine">
+    <span>Mumbai, India</span>
+    <span>Curriculum Vitae — updated 2026</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied to clipboard</div>
+
+<script>
+  // progress bar
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  });
+
+  // header hide on scroll down
+  let lastY = window.scrollY;
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastY && y > 140) header.classList.add('hide');
+    else header.classList.remove('hide');
+    lastY = y;
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  burger.addEventListener('click', () => menu.classList.add('open'));
+  closeMenu.addEventListener('click', () => menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // scrollspy
+  const navLinks = document.querySelectorAll('.nl');
+  const sections = ['about','experience','faculty','research','education','references'].map(id => document.getElementById(id));
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('.nl[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && spyObserver.observe(s));
+
+  // reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // timeline accordion
+  document.querySelectorAll('.tl-card').forEach(card => {
+    if (card.dataset.open === 'true') card.classList.add('open');
+    card.addEventListener('click', () => card.classList.toggle('open'));
+  });
+
+  // faculty filter
+  const chips = document.querySelectorAll('.chip');
+  const facCards = document.querySelectorAll('.fac-card');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      facCards.forEach(card => {
+        const cats = card.dataset.cat.split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+
+  // counters
+  const counters = document.querySelectorAll('.count');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 30));
+        const tick = () => {
+          cur += step;
+          if (cur >= target) { el.textContent = target; return; }
+          el.textContent = cur;
+          requestAnimationFrame(tick);
+        };
+        tick();
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // copy email
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const toast = document.getElementById('toast');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('nikhilmamaniya@gmail.com').then(() => {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }).catch(() => {
+      window.location.href = 'mailto:nikhilmamaniya@gmail.com';
+    });
+  });
+
+  // smooth-scroll for in-page anchors (fallback)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
